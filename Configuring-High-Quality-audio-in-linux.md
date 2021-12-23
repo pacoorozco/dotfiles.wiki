@@ -29,3 +29,5 @@ Append this to the end of the file, and then restart PulseAudio with `pulseaudio
 load-module module-echo-cancel source_name=echosource aec_method=webrtc
 set-default-source echosource
 ```
+
+[[Source](https://thenerdshow.com/audio.html)]
