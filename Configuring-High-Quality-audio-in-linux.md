@@ -16,11 +16,11 @@ $ pactl unload-module module-loopback
 
 PulseAudio is capable of noise reduction through [webrtc echo cancellation](https://www.freedesktop.org/software/pulseaudio/webrtc-audio-processing/). The echo cancellation module must be loaded in order to use it. 
 
-Add the following to your personal audio configuration `~/.pulse/default.pa`:
+Add the following to your personal audio configuration `~/.config/pulse/default.pa`:
 
 ```
-$ mkdir -p ~/.pulse 
-$ cp -n /etc/pulse/default.pa ~/.pulse/
+$ mkdir -p ~/.config/pulse 
+$ cp -n /etc/pulse/default.pa ~/.config/pulse/
 ```
 
 Append this to the end of the file, and then restart PulseAudio with `pulseaudio -k`.
