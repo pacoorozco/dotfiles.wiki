@@ -1,4 +1,4 @@
-## Enable better audio quality
+## Enabling better audio quality
 PulseAudio is a standard audio stack used by as good as all Linux distributions. It places itself between end-user software and the kernels ALSA audio stack.
 
 PulseAudio is system-wide configured by `/etc/pulse/daemon.conf`, but you can customize it using `~/.config/pulse/daemon.conf`.
