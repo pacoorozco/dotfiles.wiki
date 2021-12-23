@@ -36,7 +36,7 @@ set-default-source echosource
 
 [[Source](https://thenerdshow.com/audio.html)]
 
-## How to test you microphone input?
+## Testing you microphone input
 
 Enable the `module-loopback` in PulseAudio and you can hear your microphone input in real-time
 
