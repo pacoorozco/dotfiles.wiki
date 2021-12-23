@@ -1,16 +1,20 @@
-## How to test you microphone input?
+## Enable better audio quality
+PulseAudio is a standard audio stack used by as good as all Linux distributions. It places itself between end-user software and the kernels ALSA audio stack.
 
-Enable the `module-loopback` in PulseAudio and you can hear your microphone input in real-time
+PulseAudio is system-wide configured by `/etc/pulse/daemon.conf`, but you can customize it using `~/.config/pulse/daemon.conf`.
 
-```
-$ pactl load-module module-loopback
-```
-
-Once you have tested it, you can unload it:
+These settings may be of interest: 
 
 ```
-$ pactl unload-module module-loopback
+default-sample-channels = 2
+remixing-produce-lfe = no
+remixing-consume-lfe = yes
+resample-method = soxr-vhq
+default-sample-rate = 48000
 ```
+
+[[Source](https://linuxreviews.org/PulseAudio)]
+
 
 ## Removing noise from input
 
@@ -31,3 +35,17 @@ set-default-source echosource
 ```
 
 [[Source](https://thenerdshow.com/audio.html)]
+
+## How to test you microphone input?
+
+Enable the `module-loopback` in PulseAudio and you can hear your microphone input in real-time
+
+```
+$ pactl load-module module-loopback
+```
+
+Once you have tested it, you can unload it:
+
+```
+$ pactl unload-module module-loopback
+```
