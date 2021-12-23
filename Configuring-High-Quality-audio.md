@@ -16,7 +16,8 @@ default-sample-rate = 48000
 [[Source](https://linuxreviews.org/PulseAudio)]
 
 
-## Removing noise from input
+## Removing noise from input - DEPRECATED
+> This configuration was deprecated, most of the applications using webRTC has already a way to cancel the echo
 
 PulseAudio is capable of noise reduction through [webrtc echo cancellation](https://www.freedesktop.org/software/pulseaudio/webrtc-audio-processing/). The echo cancellation module must be loaded in order to use it. 
 
