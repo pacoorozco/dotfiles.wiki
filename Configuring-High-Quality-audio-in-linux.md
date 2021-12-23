@@ -1,0 +1,31 @@
+## How to test you microphone input?
+
+Enable the `module-loopback` in PulseAudio and you can hear your microphone input in real-time
+
+```
+$ pactl load-module module-loopback
+```
+
+Once you have tested it, you can unload it:
+
+```
+$ pactl unload-module module-loopback
+```
+
+## Removing noise from input
+
+PulseAudio is capable of noise reduction through [webrtc echo cancellation](https://www.freedesktop.org/software/pulseaudio/webrtc-audio-processing/). The echo cancellation module must be loaded in order to use it. 
+
+Add the following to your personal audio configuration `~/.pulse/default.pa`:
+
+```
+$ mkdir -p ~/.pulse 
+$ cp -n /etc/pulse/default.pa ~/.pulse/
+```
+
+Append this to the end of the file, and then restart PulseAudio with `pulseaudio -k`.
+```
+### Load echo cancellation module
+load-module module-echo-cancel source_name=echosource aec_method=webrtc
+set-default-source echosource
+```
